@@ -211,11 +211,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     com.android.hardware.power
 
-# Health HAL
+# Health HAL (A17: Cuttlefish dropped the com.google.cf.health.storage APEX; use the plain vendor binary)
 PRODUCT_PACKAGES += \
     com.google.cf.health \
     android.hardware.health-service.cuttlefish_recovery \
-    com.google.cf.health.storage
+    android.hardware.health.storage-service.default
 
 # Security HALs
 # KeyMint: the OP-TEE-backed HAL (vendor/khadas/vim3/optee/keymint) is now the boot-time service --
