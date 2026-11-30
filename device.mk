@@ -6,9 +6,6 @@ TARGET_DEV_BOARD := vim3
 # =============================================================================
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
-# ART + framework boot jars must precede the car boot jars (PRODUCT_BOOT_JARS follows inherit order, and
-# A17 dex2oat needs core-oj first); car.mk below adds android.car.builtin/android.car.
-$(call inherit-product, $(SRC_TARGET_DIR)/product/default_art_config.mk)
 
 ifndef TARGET_KERNEL_USE
 TARGET_KERNEL_USE := 6.12
@@ -18,7 +15,6 @@ endif
 # Feature areas
 # =============================================================================
 
-$(call inherit-product, device/khadas/vim3/car.mk)
 $(call inherit-product, device/khadas/vim3/vehicle.mk)
 $(call inherit-product, device/khadas/vim3/wireless.mk)
 $(call inherit-product, device/khadas/vim3/gnss.mk)
@@ -52,6 +48,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/android_t_basel
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/developer_gsi_keys.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base.mk)
+# car.mk adds android.car.builtin/android.car to PRODUCT_BOOT_JARS. A17 dex2oat needs the ART jars (core-oj)
+# FIRST on the boot classpath, and the product config keeps the LAST inherit of a duplicated parent
+# (default_art_config.mk comes in again via updatable_apex/full_base above), so car.mk must be inherited after those.
+$(call inherit-product, device/khadas/vim3/car.mk)
 
 PRODUCT_VIRTUAL_AB_COMPRESSION_METHOD := lz4
 PRODUCT_RUNTIMES := runtime_libart_default
