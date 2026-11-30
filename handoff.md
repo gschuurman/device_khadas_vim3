@@ -11,6 +11,15 @@ Pick work from **§2**. §1 is the current state, §3 the reference for how to w
 
 ## 000. RESUME HERE (2026-11-18 ~16:45; latest update 2026-11-22: power key fixed, see TODO list): deep sleep on the mainboard HANGS — audio DMA suspect, test pending
 
+> **2026-11-30 (late): on slot _b, all pushed.** Mesa 26.3.1 + our patches (branch `vim3-26.3.1`, vendor prebuilts 88233a4):
+> GLES 3.1, Vulkan 1.4 (152 ext), `cmd gpu vkprofiles` = baseline 2021/2022 + Android 15 SUPPORTED, Android 16 only misses
+> protected memory (dropped on purpose). `vkprofiles` needed a gpuservice sepolicy rule (sepolicy-vendor/gpuservice.te).
+> frameworks/base and Car/SystemUI are plain LineageOS now (forks dropped; ShutdownThread, Vim3TouchWakePolicy, Transitions,
+> DisplayPolicy fixes removed): TEST in the car: ACC off + touch the screen must stay off; SystemUI must not crash.
+> MCU 0.2.11 flashed (all buttons via HW_KEY_INPUT, untested: button bar broken). BayLibre repos are gone: thermal/hdmi/usb
+> mirrored to gschuurman/android_hardware_amlogic_yukawa_*; fork inventory in `.repo/local_manifests/FORKS.md`, upgrade plan
+> in `.repo/local_manifests/LINEAGE24_PLAN.md` (decided: finish A16 testing first, then a shallow lineage-24.0 tree).
+
 > **2026-11-30 (buttons: pushed to android-16 / lineage-23.2 up to MCU 0.2.10; 0.2.11 + HeadUnitDebug local):** MCU 0.2.10 flashed (boot brightness from the BH1750, backlight held off until the first lux sample; VHAL no longer pushes a default brightness) + OTA on slot _a. Real TYPE_LIGHT sensor (`android.hardware.sensors-service.vim3`, lux from the VHAL, vehicle_interfaces `automotive/sensors`) + Android adaptive brightness; VHAL auto-brightness removed. MCU 0.2.11 (committed, NOT flashed/OTA'd/pushed): every button bar key except Screen goes MCU_PROP_HW_KEY -> VHAL -> HW_KEY_INPUT (CarInputService), no HID keys any more (key layout removed). Verified over HID with 0.2.9: lines U/D/M + combos U+D, D+M, U+M. Line S (Screen/Home/Voice) dead on the bar in use. Not verified: HW_KEY path, cover-the-sensor, persistence after reboot/user switch, Assistant on Voice, cold-start brightness in the dark.
 
 **State of the device (bench, lab PSU, slot _b, MCU flat 0.2.2):** everything from §00 below is in.
