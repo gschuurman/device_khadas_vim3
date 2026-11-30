@@ -9,7 +9,9 @@ Pick work from **§2**. §1 is the current state, §3 the reference for how to w
 
 ---
 
-## 000. RESUME HERE (2026-11-18 ~16:45): deep sleep on the mainboard HANGS — audio DMA suspect, test pending
+## 000. RESUME HERE (2026-11-18 ~16:45; latest update 2026-11-22: power key fixed, see TODO list): deep sleep on the mainboard HANGS — audio DMA suspect, test pending
+
+> **2026-11-30 (buttons-sensor / buttons-v4, local, not pushed):** MCU 0.2.9 (button bar v4 decoder) flashed over SWD; real TYPE_LIGHT sensor (`android.hardware.sensors-service.vim3`, lux from the VHAL, vehicle_interfaces `automotive/sensors`) + Android adaptive brightness; VHAL auto-brightness removed; key layout `Vendor_2e8a_Product_ca50.kl`. OTA installed on slot _b. Lines U/D/M + combos verified; line S (Screen/Home/Voice) dead on the bar in use. Cover-the-sensor test, persistence after reboot/user switch, Assistant on Voice: not verified.
 
 **State of the device (bench, lab PSU, slot _b, MCU flat 0.2.2):** everything from §00 below is in.
 For the pending test the I2S PCMs are blocked: `chmod 000 /dev/snd/pcmC0D0p /dev/snd/pcmC0D3c` + audio
@@ -167,12 +169,24 @@ scratchpad uart/log.sh): BOTH ROOT CAUSES FOUND.**
 - Tools: Pico Debug Probe on J22 (SWD) — mcu-swd-peek.sh takes the ELF as arg (default newest in
   ~/android/mcu-fw); Bus Pirate 5 bridge for the VIM3 UART (J2 pad 37 + GND), logger scratchpad uart/log.sh.
 
-**TODO at the next power-on (decided 2026-11-20 night):** off delay **1 hour** — run
-`adb shell setprop persist.vendor.vehicle.off_delay_s 3600` (the persisted 1800 overrides the defaults);
-flash MCU **0.2.8** over SWD (~/android/mcu-fw/carradio_mcu-0.2.8-1h.elf: default off delay 1 h, plus 0.2.7's
-500 ms deep wake press); deploy the VHAL (26748df settings resync + 966af82 1 h default) by OTA or the
-stop / VHAL bind-mount / start test. Battery math: 2.26 W ≈ 0.18 A → a 1 h stop ≈ 0.2 Ah; ~0.1 W after the cut.
-Also measure: unplug the USB video grabber (MS210x on the VIM3's own USB-A port) during deep sleep — if
+**UPDATE 2026-11-22 — power-key path FIXED:** the missing MCU → VIM3 power key was a cold solder joint
+(user resoldered). SWD press (GPIO15 OUTOVER, command above) now gives the acc-wake edge on GPIOAO_7
+(`BTN_TRIGGER_HAPPY`) + a 520 ms `KEY_POWER`. Gotcha seen: pressing while the VIM3 is **awake** makes
+Android shut down → rail drops with ACC on → MCU `latched_off` → VIM3_PWR_EN (GPIO23) low, so further
+presses hit an unpowered board until ACC goes low. That rail drop ~23 s after a short press looked like a
+full shutdown, not a suspend; check the logs of that boot (~15:15 on 11-22) if it matters. Unit powered off.
+
+**TODO at the next power-on (decided 2026-11-20 night, still open 2026-11-22):**
+0. **Real ACC wake test** on the mainboard: ACC off → garage → deep → ACC on → MCU's 500 ms press wakes it
+   (needs 0.2.7+ on the MCU). Then check Maps after the resume (blank once before).
+1. Off delay **1 hour** — run
+`adb shell setprop persist.vendor.vehicle.off_delay_s 3600` (the persisted 1800 overrides the defaults).
+2. Flash MCU **0.2.8** over SWD (~/android/mcu-fw/carradio_mcu-0.2.8-1h.elf: default off delay 1 h, plus 0.2.7's
+500 ms deep wake press).
+3. Deploy the VHAL (26748df settings resync + 966af82 1 h default) by OTA or the
+stop / VHAL bind-mount / start test. 
+Battery math: 2.26 W ≈ 0.18 A → a 1 h stop ≈ 0.2 Ah; ~0.1 W after the cut.
+4. Measure: unplug the USB video grabber (MS210x on the VIM3's own USB-A port) during deep sleep — if
 the draw drops, VIM3 USB VBUS (GPIOH_8) isn't really cut either. Wi-Fi/BT are already off in sleep
 (AAOS system_power_policy_suspend_prep: AUDIO, BLUETOOTH, WIFI, LOCATION, MICROPHONE, CPU; car-service
 WifiManager.setWifiEnabled(false) / BluetoothAdapter.disable()) → keep `keep-power-in-suspend`.
