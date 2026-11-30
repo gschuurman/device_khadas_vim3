@@ -286,8 +286,11 @@ PRODUCT_PRIVATE_SEPOLICY_DIRS += \
 
 # audiocontrol-service lives in system_ext (it links libaudioclient), so its domain (coredomain) and its
 # /system_ext file_contexts must come from system_ext policy; A17 enforces treble labeling (API >= 202604).
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
+    device/khadas/vim3/sepolicy-system_ext/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
-    device/khadas/vim3/sepolicy-system_ext
+    device/khadas/vim3/sepolicy-system_ext/private
+# (the carservice_app rules live in sepolicy-private = product policy, where carservice_app exists)
 
 DEVICE_MANIFEST_FILE += device/khadas/vim3/manifest.xml
 

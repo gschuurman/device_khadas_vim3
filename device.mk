@@ -6,6 +6,9 @@ TARGET_DEV_BOARD := vim3
 # =============================================================================
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
+# ART + framework boot jars must precede the car boot jars (PRODUCT_BOOT_JARS follows inherit order, and
+# A17 dex2oat needs core-oj first); car.mk below adds android.car.builtin/android.car.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/default_art_config.mk)
 
 ifndef TARGET_KERNEL_USE
 TARGET_KERNEL_USE := 6.12

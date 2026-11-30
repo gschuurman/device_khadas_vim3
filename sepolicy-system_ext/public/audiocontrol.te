@@ -1,0 +1,3 @@
+# Types are public so product policy (carservice_app) can reference the domain.
+type audiocontrol_service, domain, coredomain;
+type audiocontrol_service_exec, system_file_type, exec_type, file_type;

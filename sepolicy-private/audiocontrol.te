@@ -1,0 +1,3 @@
+# Allow CarAudioService (carservice_app, product policy) to call our binder interface
+binder_call(carservice_app, audiocontrol_service)
+allow carservice_app hal_audiocontrol_service:service_manager find;
