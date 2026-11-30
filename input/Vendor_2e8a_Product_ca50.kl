@@ -1,0 +1,22 @@
+# Key layout for the Car radio peripheral MCU (USB 2e8a:ca50, interface 1 = HID consumer control).
+# The button bar v4 buttons arrive as consumer usages (mcu/firmware/src/btn_decode.c) which the
+# kernel's hid-input turns into these evdev keys. The screen/power button is not a key: the MCU
+# handles it itself (backlight) and reports MCU_PROP_SCREEN_POWER to the VHAL.
+#
+# HID usage -> evdev key              -> Android key
+# 0x00E9 Volume Increment  KEY_VOLUMEUP        115 VOLUME_UP
+# 0x00EA Volume Decrement  KEY_VOLUMEDOWN      114 VOLUME_DOWN
+# 0x00E2 Mute              KEY_MUTE            113 VOLUME_MUTE
+# 0x0223 AC Home           KEY_HOMEPAGE        172 HOME
+# 0x00B6 Scan Previous     KEY_PREVIOUSSONG    165 MEDIA_PREVIOUS
+# 0x00CD Play/Pause        KEY_PLAYPAUSE       164 MEDIA_PLAY_PAUSE
+# 0x00B5 Scan Next         KEY_NEXTSONG        163 MEDIA_NEXT
+# 0x00CF Voice Command     KEY_VOICECOMMAND    582 VOICE_ASSIST
+key 115   VOLUME_UP
+key 114   VOLUME_DOWN
+key 113   VOLUME_MUTE
+key 172   HOME
+key 165   MEDIA_PREVIOUS
+key 164   MEDIA_PLAY_PAUSE
+key 163   MEDIA_NEXT
+key 582   VOICE_ASSIST
