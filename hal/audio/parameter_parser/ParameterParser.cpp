@@ -20,10 +20,10 @@ bool isCarAudioKey(const std::string& key) {
 
 }  // namespace
 
-::ndk::ScopedAStatus ParameterParser::parseVendorParameterIds(ParameterScope in_scope,
+::ndk::ScopedAStatus ParameterParser::parseVendorParameterIds(const ParameterScope& in_scope,
                                                               const std::string& in_rawKeys,
                                                               std::vector<std::string>* _aidl_return) {
-    if (in_scope != ParameterScope::MODULE) return ::ndk::ScopedAStatus::ok();
+    if (in_scope.scope != ScopeType::MODULE) return ::ndk::ScopedAStatus::ok();
     AudioParameter params{String8(in_rawKeys.c_str())};
     for (size_t i = 0; i < params.size(); ++i) {
         String8 key, value;
@@ -35,9 +35,9 @@ bool isCarAudioKey(const std::string& key) {
 }
 
 ::ndk::ScopedAStatus ParameterParser::parseVendorParameters(
-        ParameterScope in_scope, const std::string& in_rawKeysAndValues,
+        const ParameterScope& in_scope, const std::string& in_rawKeysAndValues,
         std::vector<VendorParameter>* out_syncParameters, std::vector<VendorParameter>*) {
-    if (in_scope != ParameterScope::MODULE) return ::ndk::ScopedAStatus::ok();
+    if (in_scope.scope != ScopeType::MODULE) return ::ndk::ScopedAStatus::ok();
     AudioParameter params{String8(in_rawKeysAndValues.c_str())};
     for (size_t i = 0; i < params.size(); ++i) {
         String8 key, value;
@@ -66,9 +66,9 @@ bool isCarAudioKey(const std::string& key) {
 }
 
 ::ndk::ScopedAStatus ParameterParser::processVendorParameters(
-        ParameterScope in_scope, const std::vector<VendorParameter>& in_parameters,
+        const ParameterScope& in_scope, const std::vector<VendorParameter>& in_parameters,
         std::string* _aidl_return) {
-    if (in_scope != ParameterScope::MODULE) return ::ndk::ScopedAStatus::ok();
+    if (in_scope.scope != ScopeType::MODULE) return ::ndk::ScopedAStatus::ok();
     AudioParameter result;
     for (const auto& p : in_parameters) {
         std::optional<Float> f;
