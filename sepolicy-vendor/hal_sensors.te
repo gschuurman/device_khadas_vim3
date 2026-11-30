@@ -20,3 +20,6 @@ allow hal_sensors_default system_server:binder call;
 
 # allow access to detect change in /dev folder
 allow hal_sensors_default device:dir { open read };
+
+# Light sensor HAL (android.hardware.sensors-service.vim3): lux comes from the VHAL as a client.
+hal_client_domain(hal_sensors_default, hal_vehicle)

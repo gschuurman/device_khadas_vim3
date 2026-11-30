@@ -22,10 +22,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.vehicle.handbrake=auto
 
-# Auto brightness from the BH1750 on the peripheral board (MCU_PROP_LUX). Only active while the MCU
-# reports a light level; without the sensor Android's brightness slider applies.
-PRODUCT_VENDOR_PROPERTIES += \
-    persist.vendor.vehicle.auto_brightness=1
+# Light sensor: the BH1750 on the peripheral board is a real TYPE_LIGHT sensor (sensors HAL
+# ISensors/default, lux from the VHAL vendor property MCU_PROP_LUX). Android's own adaptive
+# brightness (overlay config_autoBrightnessLevels) and its Settings switch drive the backlight; the
+# VHAL has no brightness logic of its own any more.
+PRODUCT_PACKAGES += \
+    android.hardware.sensors-service.vim3
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.sensor.light.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.light.xml
 
 # The GPIO and PWM settings below are for the old perfboard setup. With the rev 0.6 peripheral
 # board the MCU drives the backlight and reads reverse; the VHAL no longer uses them.

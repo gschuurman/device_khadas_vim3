@@ -105,4 +105,31 @@
          config_systemBarPersistency = 0 (non_immersive) the status bar (notifications, brightness)
          and the bottom bar (volume) stay on screen whatever an app requests. -->
     <bool name="config_remoteInsetsControllerControlsSystemBars">true</bool>
+    <!-- Adaptive brightness from the BH1750 light sensor on the peripheral board (TYPE_LIGHT via
+         android.hardware.sensors-service.vim3). Android's own "Adaptive brightness" switch
+         (Settings.System.SCREEN_BRIGHTNESS_MODE) turns it on and off.
+         Curve (lux -> backlight 0..255) follows the log curve the VHAL used before:
+         percent = ln(1 + lux) / ln(1 + 100000). -->
+    <bool name="config_automatic_brightness_available">true</bool>
+    <integer-array name="config_autoBrightnessLevels">
+        <item>10</item>
+        <item>30</item>
+        <item>100</item>
+        <item>300</item>
+        <item>1000</item>
+        <item>3000</item>
+        <item>10000</item>
+        <item>30000</item>
+    </integer-array>
+    <integer-array name="config_autoBrightnessLcdBacklightValues">
+        <item>10</item>
+        <item>53</item>
+        <item>76</item>
+        <item>102</item>
+        <item>126</item>
+        <item>153</item>
+        <item>177</item>
+        <item>204</item>
+        <item>228</item>
+    </integer-array>
 </resources>
