@@ -27,8 +27,6 @@
 namespace rtlsdr {
 
 namespace {
-// welle DAB input rate (matches backend INPUT_RATE). Two bytes per IQ sample.
-constexpr uint32_t kDabInputRate = 2048000;
 // ~1 s of 8-bit IQ; the OFDM processor drains it continuously. Power-of-two
 // required by RingBuffer (it rounds up internally anyway).
 constexpr uint32_t kIqRingBytes = 4 * 1024 * 1024;

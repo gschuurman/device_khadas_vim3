@@ -284,6 +284,11 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
 PRODUCT_PRIVATE_SEPOLICY_DIRS += \
     device/khadas/vim3/sepolicy-private
 
+# audiocontrol-service lives in system_ext (it links libaudioclient), so its domain (coredomain) and its
+# /system_ext file_contexts must come from system_ext policy; A17 enforces treble labeling (API >= 202604).
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
+    device/khadas/vim3/sepolicy-system_ext
+
 DEVICE_MANIFEST_FILE += device/khadas/vim3/manifest.xml
 
 # Enable chained vbmeta for boot images
