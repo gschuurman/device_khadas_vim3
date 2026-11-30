@@ -183,7 +183,6 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_COPY_FILES += \
     device/khadas/vim3/input/Generic.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Generic.kl \
-    device/khadas/vim3/input/Vendor_2e8a_Product_ca50.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Vendor_2e8a_Product_ca50.kl \
     device/khadas/vim3/input/Vendor_2e8a_Product_ca50.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/Vendor_2e8a_Product_ca50.idc
 
 # =============================================================================
