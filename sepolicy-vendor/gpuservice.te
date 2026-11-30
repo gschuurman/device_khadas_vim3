@@ -1,0 +1,8 @@
+# gpuservice (cmd gpu vkprofiles / vkjson, GPU stats) enumerates Vulkan devices through the Mesa panvk driver, which
+# lists /dev/dri and walks sysfs (libdrm drmGetDevices: panfrost, etnaviv and the display node) to find the render
+# node. AOSP only allows the chr_file; without these, every profile was reported as
+# "No VkPhysicalDevice supports the profile".
+allow gpuservice gpu_device:dir { open read search getattr };
+allow gpuservice { sysfs_gpu sysfs_vpu }:dir { open read search getattr };
+allow gpuservice { sysfs_gpu sysfs_vpu }:file { open read getattr };
+allow gpuservice { sysfs_gpu sysfs_vpu }:lnk_file read;
