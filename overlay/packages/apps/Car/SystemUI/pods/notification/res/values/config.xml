@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AOSP: 100 = fully opaque scrim once the panel is open, which hid everything behind the card. -->
+    <integer name="config_finalNotificationBackgroundAlpha">45</integer>
+</resources>

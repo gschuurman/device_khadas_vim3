@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tablet-style notification panel: the card itself is only ~720dp wide, so the per-card side margin
+     (140dp in AOSP, sized for a full-screen shade) must shrink or the content is squeezed to nothing. -->
+<resources>
+    <dimen name="notification_card_margin_horizontal">4dp</dimen>
+</resources>

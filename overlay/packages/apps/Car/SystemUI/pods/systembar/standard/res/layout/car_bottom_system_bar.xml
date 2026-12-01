@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.android.systemui.car.systembar.CarSystemBarView
+<!--
+  ~ Copyright (C) 2020 The Android Open Source Project.
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<com.android.systemui.car.systembar.base.CarSystemBarView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:systemui="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -16,18 +32,19 @@
         android:layoutDirection="ltr"
         android:gravity="center">
 
-        <com.android.systemui.car.systembar.CarSystemBarButton
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
             android:id="@+id/home"
             android:contentDescription="@string/system_bar_home_label"
             style="@style/SystemBarButton"
-            systemui:componentNames="com.android.car.carlauncher/.CarLauncher"
+            systemui:componentNames="@string/config_homeComponentName"
+            systemui:panelNames="@string/config_homePanelVisibilities"
             systemui:highlightWhenSelected="true"
             systemui:icon="@drawable/car_ic_home"
             systemui:intent="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;launchFlags=0x14000000;end"
             systemui:systemBarDisableFlags="home"
-            systemui:controller="com.android.systemui.car.systembar.HomeButtonController"/>
+            systemui:controller="com.android.systemui.car.systembar.home.HomeButtonController"/>
 
-        <com.android.systemui.car.systembar.CarSystemBarButton
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
             android:id="@+id/passenger_home"
             android:contentDescription="@string/system_bar_home_label"
             android:visibility="gone"
@@ -36,9 +53,9 @@
             systemui:icon="@drawable/car_ic_home"
             systemui:intent="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;launchFlags=0x14000000;end"
             systemui:systemBarDisableFlags="home"
-            systemui:controller="com.android.systemui.car.systembar.PassengerHomeButtonController"/>
+            systemui:controller="com.android.systemui.car.systembar.passengerhome.PassengerHomeButtonController"/>
 
-        <com.android.systemui.car.systembar.CarSystemBarButton
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
             android:id="@+id/vol_down"
             android:contentDescription="Volume down"
             style="@style/SystemBarButton"
@@ -47,7 +64,7 @@
             systemui:intent="intent:#Intent;action=com.schuurman.vim3.volumecontrol.VOLUME_DOWN;package=com.schuurman.vim3.volumecontrol;launchFlags=0x20;end"
             systemui:broadcast="true"/>
 
-        <com.android.systemui.car.systembar.CarSystemBarButton
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
             android:id="@+id/vol_mute"
             android:contentDescription="Mute"
             style="@style/SystemBarButton"
@@ -56,7 +73,7 @@
             systemui:intent="intent:#Intent;action=com.schuurman.vim3.volumecontrol.VOLUME_MUTE;package=com.schuurman.vim3.volumecontrol;launchFlags=0x20;end"
             systemui:broadcast="true"/>
 
-        <com.android.systemui.car.systembar.CarSystemBarButton
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
             android:id="@+id/vol_up"
             android:contentDescription="Volume up"
             style="@style/SystemBarButton"
@@ -70,29 +87,31 @@
             android:layout_height="match_parent"
             android:layout_weight="1"/>
 
-        <com.android.systemui.car.systembar.AppGridButton
+        <com.android.systemui.car.systembar.appgrid.AppGridButton
             android:id="@+id/grid_nav"
             android:contentDescription="@string/system_bar_applications_label"
             style="@style/SystemBarButton"
             systemui:componentNames="@string/config_appGridComponentName"
+            systemui:panelNames="@string/config_appGridPanelVisibilities"
             systemui:highlightWhenSelected="true"
             systemui:icon="@drawable/car_ic_apps"
-            systemui:intent="@string/system_bar_app_drawer_intent"
+            systemui:unselectedIntent="@string/system_bar_app_drawer_intent"
+            systemui:selectedEvent="@string/config_appGridSelectedClickEvent"
             systemui:clearBackStack="@bool/config_enableClearBackStack"
             systemui:systemBarDisableFlags="home"/>
 
-        <com.android.systemui.car.systembar.element.layout.CarSystemBarFrameLayout
+        <com.android.systemui.car.flexibleui.layout.CarSystemBarFrameLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/dock_container_margin"
-            systemui:controller="com.android.systemui.car.systembar.DockViewControllerWrapper">
+            systemui:controller="com.android.systemui.car.systembar.dock.DockViewControllerWrapper">
             <com.android.car.docklib.view.DockView
                 android:id="@+id/dock"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content" />
-        </com.android.systemui.car.systembar.element.layout.CarSystemBarFrameLayout>
+        </com.android.systemui.car.flexibleui.layout.CarSystemBarFrameLayout>
 
-        <com.android.systemui.car.systembar.CarSystemBarButton
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
             android:id="@+id/control_center_nav"
             android:contentDescription="@string/system_bar_control_center_label"
             style="@style/SystemBarButton"
@@ -101,14 +120,14 @@
             systemui:icon="@drawable/car_ic_control_center"
             systemui:intent="intent:#Intent;action=android.intent.action.MAIN;package=com.android.car.multidisplay.controlcenter;component=com.android.car.multidisplay.controlcenter/.ControlCenterActivity;B.BOTTOM_BAR_LAUNCH=true;end"
             systemui:componentNames="com.android.car.multidisplay.controlcenter/.ControlCenterActivity"
-            systemui:controller="com.android.systemui.car.systembar.ControlCenterButtonController"/>
+            systemui:controller="com.android.systemui.car.systembar.controlcenter.ControlCenterButtonController"/>
 
         <Space
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"/>
 
-        <com.android.systemui.car.systembar.AssistantButton
+        <com.android.systemui.car.systembar.assistant.AssistantButton
             android:id="@+id/assistant"
             android:contentDescription="@string/system_bar_assistant_label"
             style="@style/SystemBarButton"
@@ -138,15 +157,15 @@
         android:paddingEnd="@dimen/car_keyline_1"
         android:paddingStart="@dimen/car_keyline_1"
         android:visibility="gone">
-        <com.android.systemui.car.systembar.CarSystemBarButton
+        <com.android.systemui.car.systembar.base.CarSystemBarButton
             android:id="@+id/home"
             android:contentDescription="@string/system_bar_home_label"
             style="@style/SystemBarButton"
-            systemui:componentNames="com.android.car.carlauncher/.CarLauncher"
+            systemui:componentNames="@string/config_homeComponentName"
             systemui:highlightWhenSelected="true"
             systemui:icon="@drawable/car_ic_home"
             systemui:intent="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.HOME;launchFlags=0x14000000;end"
             systemui:systemBarDisableFlags="home"
-            systemui:controller="com.android.systemui.car.systembar.HomeButtonController"/>
+            systemui:controller="com.android.systemui.car.systembar.home.HomeButtonController"/>
     </LinearLayout>
-</com.android.systemui.car.systembar.CarSystemBarView>
+</com.android.systemui.car.systembar.base.CarSystemBarView>

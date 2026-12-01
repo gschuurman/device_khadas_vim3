@@ -30,22 +30,22 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
-                    <com.android.systemui.car.qc.SystemUIQCView
+                    <com.android.systemui.car.qc.base.SystemUIQCView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         app:remoteQCProvider="content://com.android.car.settings.qc/brightness_slider_with_icon"/>
-                    <com.android.systemui.car.qc.SystemUIQCView
+                    <com.android.systemui.car.qc.base.SystemUIQCView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         app:remoteQCProvider="content://com.android.car.settings.qc/adaptive_brightness_switch"/>
-                    <com.android.systemui.car.qc.SystemUIQCView
+                    <com.android.systemui.car.qc.base.SystemUIQCView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         app:remoteQCProvider="content://com.android.car.settings.qc/theme_toggle"/>
-                    <com.android.systemui.car.qc.SystemUIQCView
+                    <com.android.systemui.car.qc.base.SystemUIQCView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
@@ -68,7 +68,7 @@
                 <!-- Screen off button: sends a protected broadcast to the privileged
                      ScreenOffService (device/khadas/vim3/apps/ScreenOffService) which
                      calls PowerManager.goToSleep() with DEVICE_POWER permission. -->
-                <com.android.systemui.car.qc.QCFooterButton
+                <com.android.systemui.car.qc.footer.base.QCFooterButton
                     android:id="@+id/qc_screen_off_button"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -82,7 +82,7 @@
                     app:intent="intent:#Intent;action=com.schuurman.vim3.action.SCREEN_OFF;package=com.schuurman.vim3.screenoff;component=com.schuurman.vim3.screenoff/.ScreenOffActivity;launchFlags=0x10000000;end"/>
 
                 <!-- Display settings button -->
-                <com.android.systemui.car.qc.QCFooterButton
+                <com.android.systemui.car.qc.footer.base.QCFooterButton
                     android:id="@+id/qc_display_footer_button"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

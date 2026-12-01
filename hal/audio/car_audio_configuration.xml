@@ -53,6 +53,8 @@
                                 <context context="music"/>
                                 <context context="announcement"/>
                             </device>
+                        </group>
+                        <group activationConfig="activation_volume_on_source_changed_config">
                             <device address="bus6_notification_out">
                                 <context context="notification"/>
                             </device>
