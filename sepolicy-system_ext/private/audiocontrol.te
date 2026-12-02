@@ -10,3 +10,7 @@ binder_use(audiocontrol_service)
 # Allow us to talk to AudioFlinger (System Server)
 allow audiocontrol_service audioserver_service:service_manager find;
 allow audiocontrol_service audioserver:binder call;
+
+# A17: the audiocontrol HAL reads/subscribes vehicle properties from our VHAL (vendor_vehicle_schuurman);
+# the VHAL calls back into us for subscriptions.
+hal_client_domain(audiocontrol_service, hal_vehicle)

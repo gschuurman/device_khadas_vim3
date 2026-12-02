@@ -121,6 +121,8 @@
 # libEGL_mesa/vulkan.mesa link the vendor libui, which links the HIDL allocators; every GL/Vulkan client maps them
 /vendor/lib(64)?/libui\.so                                                      u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/android\.hardware\.graphics\.allocator@[234]\.0\.so             u:object_r:same_process_hal_file:s0
+# A17: vendor libui links libaconfig_storage_read_api_cc (zygote/surfaceflinger/bootanim map it)
+/vendor/lib(64)?/libaconfig_storage_read_api_cc\.so                           u:object_r:same_process_hal_file:s0
 /vendor/bin/hw/android\.hardware\.graphics\.allocator@4\.0-service\.minigbm		u:object_r:hal_graphics_allocator_default_exec:s0
 /vendor/bin/hw/android\.hardware\.graphics\.allocator@4\.0-service\.minigbm_msm		u:object_r:hal_graphics_allocator_default_exec:s0
 

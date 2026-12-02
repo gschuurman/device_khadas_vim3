@@ -1,0 +1,4 @@
+# A17 OTA boots: first-stage init (still in the kernel domain) sets snapuserd's oom_score_adj.
+# snapuserd is a private platform type, so this lives in product private policy.
+allow kernel snapuserd:dir search;
+allow kernel snapuserd:file { open write };

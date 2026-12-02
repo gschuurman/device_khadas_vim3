@@ -1,9 +1,15 @@
 gpu_access(priv_app)
+# A17: apps targeting SDK 36+ run in priv_app_36
+gpu_access(priv_app_36)
 
 userdebug_or_eng(`
   allow priv_app ota_package_file:file rx_file_perms;
   allow priv_app ota_package_file:dir r_dir_perms;
   allow priv_app update_engine_service:service_manager find;
   allow priv_app update_engine:binder call;
+  allow priv_app_36 ota_package_file:file rx_file_perms;
+  allow priv_app_36 ota_package_file:dir r_dir_perms;
+  allow priv_app_36 update_engine_service:service_manager find;
+  allow priv_app_36 update_engine:binder call;
 ')
 

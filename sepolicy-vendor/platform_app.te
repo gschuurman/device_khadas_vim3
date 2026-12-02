@@ -1,1 +1,3 @@
 gpu_access(platform_app)
+# A17: apps targeting SDK 36+ run in platform_app_36
+gpu_access(platform_app_36)
