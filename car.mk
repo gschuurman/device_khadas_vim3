@@ -153,5 +153,10 @@ PRODUCT_SYSTEM_PROPERTIES += \
     android.car.internal.version.platform=1 \
     ro.fw.multiuser.headless_system_user=true
 
+# USB sticks visible to apps (/storage/<uuid>), so CarMusic can play and import from them.
+# Without it a stick (not SD, not adoptable) is mounted only under /mnt/media_rw (SAF only).
+PRODUCT_SYSTEM_PROPERTIES += \
+    persist.sys.adoptable=force_on
+
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.settings.large_screen_opt.enabled=true

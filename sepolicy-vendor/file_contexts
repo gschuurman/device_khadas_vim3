@@ -41,7 +41,9 @@
 # rtc1 alarmtimer wakeup — system_suspend reads this for wakeup source name
 /sys/devices/platform/soc/ff800000.bus/ff8000a8.rtc/rtc/rtc1/alarmtimer.0.auto(/.*)?  u:object_r:sysfs_suspend_stats:s0
 /sys/devices/platform/soc/ffd00000.bus/ffd24000.serial(/.*)?     u:object_r:sysfs_suspend_stats:s0
-/sys/devices/platform/soc/ffe09000.usb/ff500000.usb(/.*)?        u:object_r:sysfs_suspend_stats:s0
+# Only the wakeup sources of USB devices: labelling the whole USB tree hid every USB device's
+# uevent from vold's coldboot, so a stick plugged in at boot was never seen.
+/sys/devices/platform/soc/ffe09000\.usb/ff500000\.usb(/.*)?/wakeup(/.*)?   u:object_r:sysfs_suspend_stats:s0
 # ACC-line wake key (gpio-keys-wake DTS node) — system_suspend reads its wakeup source stats
 /sys/devices/platform/gpio-keys-wake/wakeup(/.*)?                  u:object_r:sysfs_suspend_stats:s0
 
