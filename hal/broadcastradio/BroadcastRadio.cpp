@@ -117,6 +117,12 @@ void BroadcastRadio::stopSeekThread() {
 }
 
 void BroadcastRadio::seekWorker(bool directionUp, std::shared_ptr<ITunerCallback> cb) {
+    // The dongle may still belong to DAB (e.g. the DAB program-list scan after a band switch):
+    // seeking then would sweep the DAB stream and "restore" to a Band III frequency, reported
+    // as FM 220 MHz. Claim it for FM at the last FM frequency first.
+    if (!rtlsdr::DeviceManager::getInstance().tuneFm(mCurrentFreqKhz.load() * 1000)) {
+        LOG(WARNING) << "seek: can't switch the dongle to FM";
+    }
     const uint32_t foundHz = rtlsdr::DeviceManager::getInstance().seekFm(
             directionUp, kFmLowerKhz * 1000, kFmUpperKhz * 1000, kFmSpacingKhz * 1000);
     if (cb != nullptr) {
@@ -186,7 +192,7 @@ void BroadcastRadio::dabTuneWorker(uint32_t blockFreqKhz, uint32_t ensemble, uin
     mDabBlockKhz = blockFreqKhz;
     mDabEnsemble = ensemble;
     mDabSidExt = sidExt;
-    mCurrentFreqKhz = blockFreqKhz;
+    // mCurrentFreqKhz is the FM frequency (FM meter, seek, step); DAB keeps its own (mDabBlockKhz).
 
     auto& dm = rtlsdr::DeviceManager::getInstance();
     if (!dm.tuneDab(static_cast<int>(blockFreqKhz) * 1000, /*doScan=*/false)) {
