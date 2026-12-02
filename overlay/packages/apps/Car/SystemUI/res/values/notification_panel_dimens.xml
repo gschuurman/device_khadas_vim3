@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <dimen name="notification_panel_width">720dp</dimen>
-    <dimen name="notification_panel_margin">12dp</dimen>
-    <dimen name="notification_panel_list_padding">16dp</dimen>
-    <dimen name="notification_panel_handle_height">40dp</dimen>
-    <dimen name="notification_shadow_radius">20dp</dimen>
-</resources>

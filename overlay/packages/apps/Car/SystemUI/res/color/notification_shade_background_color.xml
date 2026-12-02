@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Scrim behind the tablet-style notification card. NotificationPanelViewController applies the final
-     alpha itself (config_finalNotificationBackgroundAlpha), so keep this colour opaque. -->
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="#000000"/>
-</selector>
