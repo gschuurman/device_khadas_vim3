@@ -18,6 +18,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     CarStatus
 
+# Home screen settings in Car Settings: maps left/right (Display) and hide apps (Apps).
+# Also drops the AOSP DisplayCompat test apps (overrides).
+PRODUCT_PACKAGES += \
+    CarHomeSettings
+
 # Handbrake wire on ISO A2: auto (use it once seen engaged, else GNSS speed) | wired | gnss
 PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.vehicle.handbrake=auto
