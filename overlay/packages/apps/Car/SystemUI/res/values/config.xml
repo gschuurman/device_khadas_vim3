@@ -8,4 +8,11 @@
          the bottom bar (volume). 0 = non_immersive; needs the framework's
          config_remoteInsetsControllerControlsSystemBars = true (device framework overlay). -->
     <integer name="config_systemBarPersistency">0</integer>
+
+    <!-- Scalable UI (SystemUI task panels) stays off: the classic Car Launcher home is the head unit's home
+         screen. AOSP turns it on as soon as the image declares android.software.car.splitscreen_multitasking,
+         and the DEWD sample panels (DewdDynamicAospRRO) are in the image and enabled. Tested 2026-12-06: not
+         usable on 1024x600 landscape (map panel placeholder over apps, no app grid, WidgetHostActivity
+         crash loop). -->
+    <bool name="config_enableScalableUI">false</bool>
 </resources>
