@@ -40,7 +40,10 @@ PRODUCT_INIT_BOOT_IMAGE_HEADER_VERSION := 4
 # No system_other: neither flash.sh nor the OTA installs system_other.img (super holds only system, vendor
 # and the dlkm partitions), so odex files moved there never reached the device and those apps were compiled
 # on the device at first boot. Keep them in system.
-BOARD_USES_SYSTEM_OTHER_ODEX := false
+# Must be EMPTY, not "false": dex_preopt_config.mk passes it through add_json_bool, which treats any
+# non-empty string as true. With "false" Soong still sent the odex of every app under app/ and priv-app/
+# to system_other (84 apps shipped without build-time dexpreopt until 2026-12-16).
+BOARD_USES_SYSTEM_OTHER_ODEX :=
 
 TARGET_BOOTLOADER_VERSION ?= 2025.10
 
