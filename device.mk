@@ -148,6 +148,7 @@ endif
 PRODUCT_COPY_FILES += \
     device/khadas/vim3/init.vim3.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.vim3.rc \
     device/khadas/vim3/init.vim3.usb.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.vim3.usb.rc \
+    device/khadas/vim3/init.vim3.cpuset.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.vim3.cpuset.rc \
     device/khadas/vim3/init.recovery.hardware.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.vim3.rc \
     device/khadas/vim3/ueventd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/ueventd.rc
 
