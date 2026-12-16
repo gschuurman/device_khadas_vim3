@@ -75,7 +75,8 @@ PRODUCT_COPY_FILES += \
 # Screen-off service (turns off display via DPMS when car is parked)
 PRODUCT_PACKAGES += \
     ScreenOffService \
-    Vim3PowerFrameworkOverlay
+    Vim3PowerFrameworkOverlay \
+    Vim3BluetoothOverlay
 
 # First-boot setup: LineageOS SetupWizard with its Automotive flow (res/raw-car). vendor/lineage's
 # common.mk only ships it on non-automotive products, so add it here; HOME while unprovisioned.
