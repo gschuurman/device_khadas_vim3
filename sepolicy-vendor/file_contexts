@@ -143,3 +143,6 @@
 /data/vendor/tee(/.*)?         u:object_r:tee_data_file:s0
 /metadata/vendor/tee(/.*)?     u:object_r:tee_metadata_file:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.sensors-service\.vim3  u:object_r:hal_sensors_default_exec:s0
+
+# VIM3 power HAL (device/khadas/vim3/power)
+/vendor/bin/hw/android\.hardware\.power-service\.vim3     u:object_r:hal_power_default_exec:s0

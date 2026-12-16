@@ -211,9 +211,17 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_PACKAGES += \
     android.hardware.drm@latest-service.clearkey
 
-# PowerHAL
+# PowerHAL: own IPower (device/khadas/vim3/power) that raises the UI threads in
+# SystemUI / launcher hint sessions to nice -10 (they otherwise queue behind Maps' renderer);
+# AOSP's example PowerStats as a plain vendor binary (it used to share the
+# com.android.hardware.power APEX with the example IPower).
 PRODUCT_PACKAGES += \
-    com.android.hardware.power
+    android.hardware.power-service.vim3 \
+    android.hardware.power.stats-service.example
+
+# HWUI opens a performance hint session per window (UI thread + RenderThread); off by default.
+PRODUCT_VENDOR_PROPERTIES += \
+    debug.hwui.use_hint_manager=true
 
 # Health HAL (A17: Cuttlefish dropped the com.google.cf.health.storage APEX; use the plain vendor binary)
 PRODUCT_PACKAGES += \

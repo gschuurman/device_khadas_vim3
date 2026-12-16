@@ -1,0 +1,28 @@
+// VIM3 power HAL: AOSP's example IPower plus hint sessions that raise the priority of
+// foreground UI threads (HWUI / SystemUI / launcher sessions -> nice -10). See PowerHintSession.h.
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_binary {
+    name: "android.hardware.power-service.vim3",
+    defaults: ["android.hardware.power-ndk_shared"],
+    relative_install_path: "hw",
+    init_rc: ["power-vim3.rc"],
+    vintf_fragments: ["power-vim3.xml"],
+    vendor: true,
+    shared_libs: [
+        "android.hardware.common-V2-ndk",
+        "android.hardware.common.fmq-V1-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libfmq",
+        "libutils",
+    ],
+    srcs: [
+        "main.cpp",
+        "Power.cpp",
+        "PowerHintSession.cpp",
+    ],
+}

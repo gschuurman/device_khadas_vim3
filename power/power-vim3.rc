@@ -1,0 +1,6 @@
+# Runs as system with CAP_SYS_NICE: it re-nices other apps' UI threads (PowerHintSession.cpp).
+service vendor.power-vim3 /vendor/bin/hw/android.hardware.power-service.vim3
+    class hal
+    user system
+    group system
+    capabilities SYS_NICE

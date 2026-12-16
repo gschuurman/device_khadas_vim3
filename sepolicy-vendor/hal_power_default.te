@@ -1,0 +1,7 @@
+# VIM3 power HAL: raises the UI threads of SystemUI and launcher hint sessions to
+# nice -10 and restores them afterwards (device/khadas/vim3/power/PowerHintSession.cpp).
+allow hal_power_default self:global_capability_class_set sys_nice;
+allow hal_power_default appdomain:process { getsched setsched };
+# App processes carry per-user MLS categories (s0:c512,c768); the process setsched MLS constraint
+# (system/sepolicy/private/mls) only lets an equal level or an mlstrustedsubject change them.
+typeattribute hal_power_default mlstrustedsubject;
