@@ -52,6 +52,10 @@
     
     <bool name="config_useFixedVolume">false</bool>
     <bool name="config_single_volume">false</bool>
+    <!-- Volume keys go to CarAudioService (AudioService external volume controller) instead of
+         the foreground app, as on Google's car emulator and Cuttlefish auto. Without it the
+         button bar volume keys and AudioManager.adjustVolume() do nothing on AAOS. -->
+    <bool name="config_handleVolumeKeysInWindowManager">true</bool>
     <integer name="config_audio_vol_steps">100</integer>
 
     <string-array name="config_locationProviderPackageNames" translatable="false">
