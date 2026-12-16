@@ -18,7 +18,9 @@
 -->
 <resources>
     <integer name="def_user_rotation">0</integer>
-    <integer name="def_screen_off_timeout">-1</integer>
+    <!-- Never dim: -1 was clamped to the 10 s minimum, so with "stay on while plugged in" the display sat in
+         the DIM policy ~8 s after the last touch, capping brightness and hiding adaptive brightness. -->
+    <integer name="def_screen_off_timeout">2147483647</integer>
     <bool name="def_lockscreen_disabled">true</bool>
     <bool name="def_stay_on_while_plugged_in">true</bool>
     <bool name="def_show_ime_with_hard_keyboard">true</bool>
