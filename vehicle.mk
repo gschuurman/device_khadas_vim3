@@ -86,6 +86,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     VolumeControl
 
+# Switches the driver's phone to USB tethering when plugged in, via the phone's adb over the cable
+# (vehicle_interfaces automotive/phonetether). Needs USB debugging + one-time "Always allow".
+PRODUCT_PACKAGES += \
+    PhoneTether
+
 # Local music player (car media source for the Music folder, import from USB). Replaces LocalMediaPlayer.
 PRODUCT_PACKAGES += \
     CarMusic
