@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<!--
+    Display device config for the VIM3's HDMI display (the built-in head unit screen). Installed as
+    display_port_0.xml and display_port_32.xml: the port is 0 or 32 depending on the DRM device order at boot.
+
+    It only shortens adaptive brightness's ambient-light windows, so the screen darkens about as fast as
+    it brightens. AutomaticBrightnessController darkens only once both its short and long lux averages
+    have dropped 20 % below the current level; with the defaults (2 s / 10 s) the long one kept the light
+    of a few seconds ago and darkening took up to ~4 s. Those windows can only be set here (or in
+    frameworks/base), not in config.xml.
+
+    Everything else is left out on purpose: DisplayDeviceConfig then falls back to config.xml exactly as
+    it does without this file (brightness curve config_autoBrightnessLevels/LcdBacklightValues, backlight
+    range, ramps, hysteresis, light sensor). Except the debounce: with a file present it is read from
+    config_autoBrightness*LightDebounce (4000 / 8000 ms by default) instead of being off, so it is set to
+    0 here to keep today's behaviour.
+-->
+<displayConfiguration>
+    <autoBrightness enabled="true">
+        <brighteningLightDebounceMillis>0</brighteningLightDebounceMillis>
+        <darkeningLightDebounceMillis>0</darkeningLightDebounceMillis>
+    </autoBrightness>
+    <ambientLightHorizonLong>3000</ambientLightHorizonLong>
+    <ambientLightHorizonShort>1000</ambientLightHorizonShort>
+</displayConfiguration>

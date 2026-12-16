@@ -219,6 +219,13 @@ PRODUCT_PACKAGES += \
     android.hardware.power-service.vim3 \
     android.hardware.power.stats-service.example
 
+# Adaptive brightness: shorter ambient-light windows (darkening ~4 s -> ~1 s); see the file.
+# drm_hwcomposer's port is (DRM device index << 5) | connector index, and the DRM device order
+# changes between boots, so the HDMI display is port 0 or port 32: install the file under both.
+PRODUCT_COPY_FILES += \
+    device/khadas/vim3/displayconfig/display_port_32.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_0.xml \
+    device/khadas/vim3/displayconfig/display_port_32.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_port_32.xml
+
 # HWUI opens a performance hint session per window (UI thread + RenderThread); off by default.
 PRODUCT_VENDOR_PROPERTIES += \
     debug.hwui.use_hint_manager=true
