@@ -10,8 +10,14 @@ PRODUCT_PACKAGES += android.hardware.bluetooth-service.default
 # control servers, unicast client, broadcast source, hearing aids): with them the head unit also
 # looks like a phone, and the phone and the car open the same HFP connection at once (RFCOMM
 # collision) — HFP then never connected.
+# No A2DP source either (car_product turns it on; this vendor value wins over system's): the head
+# unit never sends audio, and its source state machine connected to peers that advertise an Audio
+# Sink, timed out after 30 s and took the whole link down. The AVRCP target goes with it: with the
+# sink as the only A2DP role and the target on, bta_av skips the AVRCP handles the controller needs.
 PRODUCT_PROPERTY_OVERRIDES += \
     bluetooth.core.gap.le.privacy.enabled=false \
+    bluetooth.profile.a2dp.source.enabled=false \
+    bluetooth.profile.avrcp.target.enabled=false \
     bluetooth.profile.bas.client.enabled=true \
     bluetooth.profile.gatt.enabled=true \
     bluetooth.profile.hid.host.enabled=true \
