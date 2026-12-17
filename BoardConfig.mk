@@ -225,6 +225,11 @@ BOARD_KERNEL_CMDLINE += snd_aloop.index=7
 # vendor_dlkm module) may probe after snd-aloop.
 BOARD_KERNEL_CMDLINE += snd_aloop.timer_source=KHADASVIM3.0.0
 BOARD_KERNEL_CMDLINE += snd_usb_audio.vid=0x0d8c,0x534d snd_usb_audio.pid=0x0102,0x0021 snd_usb_audio.index=5,6
+# meson-drm (kernel fork, drm/meson OSD planes): expose OSD2 and OSD3 as DRM overlay planes, so
+# drm_hwcomposer can put two layers on hardware planes next to the primary (OSD1). meson-drm is a
+# vendor_dlkm module; init's libmodprobe passes "module.param=" options from the kernel cmdline.
+# 0 = no overlay planes (stock behaviour, everything GPU-composed), 1 = OSD2 only (module default).
+BOARD_KERNEL_CMDLINE += meson_drm.osd_overlays=2
 BOARD_BOOTCONFIG += androidboot.hardware=vim3
 # Boot device = the controller whose block device holds the GPT (ueventd matches this against
 # the platform ancestor of the block device: eMMC -> soc/ffe07000.mmc, NVMe SSD on the PCIe
