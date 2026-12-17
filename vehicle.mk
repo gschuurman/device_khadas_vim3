@@ -76,7 +76,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     ScreenOffService \
     Vim3PowerFrameworkOverlay \
-    Vim3BluetoothOverlay
+    Vim3BluetoothOverlay \
+    Vim3CarServiceOverlay
 
 # First-boot setup: LineageOS SetupWizard with its Automotive flow (res/raw-car). vendor/lineage's
 # common.mk only ships it on non-automotive products, so add it here; HOME while unprovisioned.
