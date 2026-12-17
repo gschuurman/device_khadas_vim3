@@ -77,9 +77,6 @@ BOARD_HAVE_BLUETOOTH := true
 # defined"). Reference the lib by fully-qualified //namespace:module path instead, as
 # device/generic/goldfish does for its private lib.
 BOARD_WLAN_DEVICE := bcmdhd
-# Second WiFi chip (AIC8800D80 USB dongle) loaded via a /vendor/etc/wifi/
-# vendor_hals/*.xml descriptor alongside the primary libwifi-hal-bcm.
-WIFI_MULTIPLE_VENDOR_HALS := true
 BOARD_WPA_SUPPLICANT_PRIVATE_LIB := //external/wpa_supplicant_8/wpa_supplicant/wpa_supplicant:lib_driver_cmd_fallback
 BOARD_HOSTAPD_PRIVATE_LIB := //external/wpa_supplicant_8/wpa_supplicant/wpa_supplicant:lib_driver_cmd_fallback
 WPA_SUPPLICANT_VERSION := VER_0_8_X
@@ -348,11 +345,6 @@ TARGET_KERNEL_CONFIG := \
 TARGET_KERNEL_CONFIG_EXT := \
     kernel/khadas/vim3_overlay/amlogic_gki.config \
     kernel/khadas/vim3_overlay/vim3_extra.config
-
-# AIC8800D80 driver (Ugreen USB WiFi dongle) — no mainline driver exists,
-# built out-of-tree via vendor/lineage's external-module Kbuild path.
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/khadas/vim3_overlay/drivers
-TARGET_KERNEL_EXT_MODULES := aic8800
 
 # Paths relative to $(DTB_OUT)/arch/arm64/boot/dts/ — order matters: U-Boot adtb_idx=1 selects index 1.
 # Mirrors original vendor_boot layout: VIM3L at index 0, VIM3 (HDMI) at index 1.
