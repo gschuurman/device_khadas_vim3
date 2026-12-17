@@ -228,9 +228,9 @@ BOARD_KERNEL_CMDLINE += snd_usb_audio.vid=0x0d8c,0x534d snd_usb_audio.pid=0x0102
 # meson-drm (kernel fork, drm/meson OSD planes): expose OSD2 and OSD3 as DRM overlay planes, so
 # drm_hwcomposer can put two layers on hardware planes next to the primary (OSD1). meson-drm is a
 # vendor_dlkm module; init's libmodprobe passes "module.param=" options from the kernel cmdline.
-# 0 = no overlay planes (stock behaviour, everything GPU-composed), 1 = OSD2 only (module default).
-# 2026-12-17: OSD2/OSD3 turned the screen purple on the panel (colour path wrong) -> off until fixed.
-BOARD_KERNEL_CMDLINE += meson_drm.osd_overlays=0
+# 0 = no overlay planes (stock behaviour, everything GPU-composed), 1 = OSD2 only (module default),
+# 2 = OSD2 + OSD3. Colours checked on the panel with the kernel's DOUT0 blend fix.
+BOARD_KERNEL_CMDLINE += meson_drm.osd_overlays=2
 BOARD_BOOTCONFIG += androidboot.hardware=vim3
 # Boot device = the controller whose block device holds the GPT (ueventd matches this against
 # the platform ancestor of the block device: eMMC -> soc/ffe07000.mmc, NVMe SSD on the PCIe
