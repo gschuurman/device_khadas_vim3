@@ -38,3 +38,6 @@ allow vendor_vehicle_schuurman hidraw_device:chr_file rw_file_perms;
 
 # Audio HAL output state: keep the MCU audio mute until the DACs are clocked
 get_prop(vendor_vehicle_schuurman, vendor_audio_output_prop)
+
+# Night mode: last GNSS position (persist.vendor.gnss.last_fix, set by the USB GNSS HAL) for sunset/sunrise
+get_prop(vendor_vehicle_schuurman, vendor_gnss_fix_prop)
